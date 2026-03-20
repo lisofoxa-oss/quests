@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню Сюрпризов</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fef6ee;--bg2:#fff8f2;--card:#ffffff;
+  --accent:#e07a5f;--accent2:#f2a65a;--accent3:#81b29a;--accent4:#3d405b;
+  --text:#3d405b;--text2:#6b6f8a;--text-light:#9a9dba;
+  --shadow:0 4px 24px rgba(61,64,91,0.08);
+  --shadow-hover:0 8px 40px rgba(224,122,95,0.18);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;color:var(--text);
+  background:var(--bg);min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(242,166,90,0.12) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 100%,rgba(129,178,154,0.1) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 50%,rgba(224,122,95,0.05) 0%,transparent 70%);
+}
+
+/* HEADER */
+.hero{
+  text-align:center;padding:60px 20px 40px;position:relative;
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:120px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.hero-label{
+  font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;font-weight:700;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,6vw,3.6rem);
+  font-weight:600;color:var(--text);line-height:1.15;margin-bottom:12px;
+}
+.hero h1 em{
+  font-style:italic;color:var(--accent);
+}
+.hero p{
+  font-size:15px;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.7;
+}
+
+/* INSTRUCTION */
+.instruction{
+  text-align:center;padding:30px 20px 10px;
+}
+.instruction-box{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:14px 28px;border-radius:60px;font-size:14px;font-weight:600;
+  box-shadow:0 4px 20px rgba(224,122,95,0.3);
+  animation:pulse-glow 3s ease-in-out infinite;
+}
+@keyframes pulse-glow{
+  0%,100%{box-shadow:0 4px 20px rgba(224,122,95,0.3)}
+  50%{box-shadow:0 4px 30px rgba(224,122,95,0.5)}
+}
+
+/* RANDOM BUTTON */
+.random-section{text-align:center;padding:20px 20px 30px}
+.random-btn{
+  background:var(--card);border:2px dashed var(--accent);color:var(--accent);
+  padding:14px 32px;border-radius:16px;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif;
+}
+.random-btn:hover{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+  transform:translateY(-2px);box-shadow:var(--shadow-hover);
+}
+.random-result{
+  margin-top:16px;font-size:15px;color:var(--accent);font-weight:600;
+  min-height:24px;transition:opacity .3s;
+}
+
+/* FILTER TABS */
+.filters{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:10px 20px 30px;max-width:800px;margin:0 auto;
+}
+.filter-btn{
+  padding:8px 18px;border-radius:30px;border:1.5px solid #e0dce8;
+  background:var(--card);color:var(--text2);font-size:13px;
+  cursor:pointer;transition:all .25s;font-family:'Nunito',sans-serif;font-weight:600;
+}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+.filter-btn.active{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+  box-shadow:0 2px 12px rgba(224,122,95,0.25);
+}
+
+/* GRID */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:18px;padding:0 20px 60px;max-width:1100px;margin:0 auto;
+}
+
+/* CARDS */
+.card{
+  background:var(--card);border-radius:20px;padding:24px;
+  box-shadow:var(--shadow);cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;border:1.5px solid transparent;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  border-radius:20px 20px 0 0;transition:height .3s;
+}
+.card[data-cat="words"]::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.card[data-cat="creative"]::before{background:linear-gradient(90deg,#a78bfa,#c084fc)}
+.card[data-cat="together"]::before{background:linear-gradient(90deg,var(--accent3),#6ec6a0)}
+.card[data-cat="media"]::before{background:linear-gradient(90deg,#60a5fa,#38bdf8)}
+.card[data-cat="games"]::before{background:linear-gradient(90deg,var(--accent2),#fbbf24)}
+.card[data-cat="care"]::before{background:linear-gradient(90deg,#f472b6,#fb7185)}
+
+.card:hover{
+  transform:translateY(-4px);box-shadow:var(--shadow-hover);
+  border-color:rgba(224,122,95,0.15);
+}
+.card:hover::before{height:5px}
+
+.card-emoji{font-size:28px;margin-bottom:12px;display:block}
+.card-title{
+  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;
+  color:var(--text);margin-bottom:8px;line-height:1.3;
+}
+.card-desc{
+  font-size:13.5px;color:var(--text2);line-height:1.65;
+}
+.card-tag{
+  display:inline-block;margin-top:12px;padding:4px 12px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:0.5px;
+}
+.card[data-cat="words"] .card-tag{background:#fef0ec;color:var(--accent)}
+.card[data-cat="creative"] .card-tag{background:#f3edff;color:#7c3aed}
+.card[data-cat="together"] .card-tag{background:#ecf7f1;color:#059669}
+.card[data-cat="media"] .card-tag{background:#eff6ff;color:#2563eb}
+.card[data-cat="games"] .card-tag{background:#fef9ec;color:#d97706}
+.card[data-cat="care"] .card-tag{background:#fdf2f8;color:#db2777}
+
+/* CARD EXPAND */
+.card.expanded .card-detail{
+  max-height:200px;opacity:1;margin-top:14px;padding-top:14px;
+  border-top:1px solid #f0edf5;
+}
+.card-detail{
+  max-height:0;opacity:0;overflow:hidden;transition:all .4s;
+  font-size:13px;color:var(--text2);line-height:1.7;
+}
+.card-detail strong{color:var(--text);font-weight:700}
+
+/* HIGHLIGHT CARD */
+.card.highlighted{
+  animation:highlight-pop .6s ease;
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(224,122,95,0.15),var(--shadow-hover);
+}
+@keyframes highlight-pop{
+  0%{transform:scale(1)}30%{transform:scale(1.03)}100%{transform:scale(1)}
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:40px 20px 60px;
+}
+.footer p{
+  font-family:'Cormorant Garamond',serif;font-size:20px;
+  color:var(--text2);font-style:italic;
+}
+.footer .heart{color:var(--accent);font-style:normal;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* COUNTER */
+.counter{
+  text-align:center;padding:0 20px 20px;font-size:13px;color:var(--text-light);
+}
+.counter span{font-weight:700;color:var(--accent)}
+
+/* ANIMATIONS */
+.card{opacity:0;transform:translateY(20px);animation:card-in .5s ease forwards}
+@keyframes card-in{to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero{padding:40px 16px 30px}
+  .grid{grid-template-columns:1fr;padding:0 16px 40px;gap:14px}
+  .card{padding:20px}
+}
+
+/* SCROLL */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">секретное меню</div>
+  <h1>Меню <em>Сюрпризов</em></h1>
+  <p>Выбери один сюрприз и сделай его втихаря. Не говори какой — пусть будет неожиданно. Главное правило: делать от души.</p>
+</div>
+
+<div class="instruction">
+  <div class="instruction-box">
+    ✨ Выбери один — и сделай его тайно!
+  </div>
+</div>
+
+<div class="random-section">
+  <button class="random-btn" onclick="randomPick()">🎲 Не могу выбрать — реши за меня!</button>
+  <div class="random-result" id="randomResult"></div>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="counter" id="counter"></div>
+<div class="grid" id="grid"></div>
+
+<div class="footer">
+  <p>Какой бы ты ни выбрала — он будет <span class="heart">♥</span> идеальным</p>
+</div>
+
+<script>
+const categories = {
+  all: { label: 'Все', emoji: '✨' },
+  words: { label: 'Слова', emoji: '💌' },
+  creative: { label: 'Творчество', emoji: '🎨' },
+  together: { label: 'Вместе', emoji: '🫶' },
+  media: { label: 'Медиа', emoji: '🎬' },
+  games: { label: 'Игры', emoji: '🎮' },
+  care: { label: 'Забота', emoji: '💗' }
+};
+
+const surprises = [
+  // WORDS
+  {cat:'words',emoji:'💌',title:'10 причин',desc:'Напиши 10 причин, почему он особенный — и отправляй по одной в день, каждое утро.',detail:'Можно отправлять как голосовые, как картинки, как записки в мессенджере. Главное — каждый день новая.'},
+  {cat:'words',emoji:'📜',title:'Письмо из будущего',desc:'Напиши письмо от себя через 5 лет — что у вас будет, где вы будете, что вспомните.',detail:'Начни с «Привет, это я из 2031 года...» — фантазируй на полную.'},
+  {cat:'words',emoji:'📖',title:'Словарь ваших словечек',desc:'Собери все ваши внутренние шутки, прозвища и словечки в один «словарь».',detail:'Оформи как настоящий словарь: слово — значение — пример использования. Можно в заметках или сделать красивую картинку.'},
+  {cat:'words',emoji:'🌅',title:'Доброе утро ×7',desc:'Неделю подряд каждое утро — уникальное тёплое сообщение. Не «доброе утро», а особенное.',detail:'Каждый день разный формат: стихи, шутка, факт дня о нём, комплимент, мини-история.'},
+  {cat:'words',emoji:'✉️',title:'Длинное письмо',desc:'Настоящее длинное письмо — как раньше писали. Про чувства, воспоминания, мечты.',detail:'Без спешки, без формата. Просто сядь и напиши всё, что на сердце. Это ценнее любого подарка.'},
+  {cat:'words',emoji:'🔮',title:'Предсказания на неделю',desc:'Напиши ему «гороскоп» на каждый день недели — персональный и смешной.',detail:'Понедельник: тебя ждёт сообщение от самой красивой девушки... (это я). И так далее.'},
+  {cat:'words',emoji:'🏷️',title:'100 слов о тебе',desc:'Напиши ровно 100 слов — ни больше, ни меньше — о том, что он для тебя значит.',detail:'Можно считать слова или использовать счётчик. 100 слов — это примерно один абзац.'},
+
+  // CREATIVE
+  {cat:'creative',emoji:'🎨',title:'Нарисуй нас',desc:'Нарисуй вас вместе — на бумаге, в Paint, на планшете. Криво = мило.',detail:'Чем забавнее рисунок — тем лучше. Можно нарисовать стикерпак из ваших выражений лиц.'},
+  {cat:'creative',emoji:'📕',title:'Мини-комикс',desc:'Нарисуй комикс из 4-6 кадров — смешную историю про вас.',detail:'Даже палочные человечки заходят на ура. Главное — сюжет и шутка.'},
+  {cat:'creative',emoji:'🎭',title:'Мем-подборка',desc:'Сделай 10+ мемов про ваши отношения — с вашими фото или шаблонами.',detail:'Используй генераторы мемов онлайн. Темы: ваши привычки, ваши разговоры, ваши шутки.'},
+  {cat:'creative',emoji:'🖼️',title:'Обои на телефон',desc:'Сделай персональные обои — с вашим фото, рисунком или тёплой надписью.',detail:'Canva, PicsArt или любой редактор. Размер: 1080×2400 для большинства телефонов.'},
+  {cat:'creative',emoji:'📝',title:'Стихотворение',desc:'Напиши стихотворение — неважно какое, от души. Можно смешное, можно нежное.',detail:'Не обязательно быть поэтом. Даже «Розы красные, фиалки голубые, ты классный, а я — ещё лучше» считается.'},
+  {cat:'creative',emoji:'🗞️',title:'Газета добрых новостей',desc:'Сделай «выпуск газеты», где все новости — про него и про вас.',detail:'Заголовки типа: «СРОЧНО: учёные подтвердили — он самый лучший». Попроси Claude помочь!'},
+  {cat:'creative',emoji:'📋',title:'Фанфик про вас',desc:'Напиши короткую историю, где вы — персонажи в необычном мире или ситуации.',detail:'Космос, фэнтези, зомби-апокалипсис — любой сеттинг. Главное — вы вместе.'},
+
+  // TOGETHER
+  {cat:'together',emoji:'🎬',title:'Вечер кино',desc:'Устрой совместный просмотр — выбери фильм, договоритесь на время, смотрите синхронно.',detail:'Teleparty или просто запускаете одновременно и переписываетесь/созваниваетесь.'},
+  {cat:'together',emoji:'🍳',title:'Готовим вместе',desc:'Найди рецепт и приготовьте одно и то же блюдо одновременно по видеосвязи.',detail:'Особенно весело, если рецепт новый для обоих. Потом сравните результат.'},
+  {cat:'together',emoji:'🎤',title:'Совместный подкаст',desc:'Запишите вдвоём «выпуск подкаста» — обсудите тему, смейтесь, спорьте.',detail:'Zoom + запись. Темы: «Наши самые странные привычки» или «Рейтинг наших моментов».'},
+  {cat:'together',emoji:'🎨',title:'Рисуем онлайн',desc:'Зайдите на Aggie.io или Gartic Phone и рисуйте вместе или играйте.',detail:'Gartic Phone — рисуете по описаниям, результат всегда смешной.'},
+  {cat:'together',emoji:'📚',title:'Книжный клуб на двоих',desc:'Выберите книгу и читайте параллельно. Обсуждайте каждую главу.',detail:'Или можно читать друг другу вслух по видеосвязи — по главе перед сном.'},
+  {cat:'together',emoji:'🌍',title:'Виртуальное путешествие',desc:'Откройте Google Earth вместе и «путешествуйте» — покажи места, где хочешь побывать.',detail:'Или устройте тур по местам, где вы мечтаете оказаться вместе.'},
+  {cat:'together',emoji:'🧩',title:'Онлайн escape room',desc:'Пройдите вместе бесплатный онлайн-квест или escape room.',detail:'Поищи «free online escape room for couples» — их куча. Или можно Geoguessr.'},
+
+  // MEDIA
+  {cat:'media',emoji:'🎵',title:'Плейлист «Наш саундтрек»',desc:'Собери плейлист из песен, которые связаны с вами — каждая с подписью, почему она тут.',detail:'Spotify или YouTube. К каждому треку — пару слов: «это играло, когда мы впервые...»'},
+  {cat:'media',emoji:'🎙️',title:'Голосовое-история',desc:'Запиши длинное голосовое, где рассказываешь историю — вашу или выдуманную.',detail:'Как аудиокнига или подкаст. Можно рассказать историю вашего знакомства со своей стороны.'},
+  {cat:'media',emoji:'📸',title:'Фотодень',desc:'Сделай фотосерию «Один день из моей жизни» — и отправь как историю.',detail:'Утро, завтрак, что вижу из окна, чем занимаюсь, что ем, что читаю. Повседневность — это красиво.'},
+  {cat:'media',emoji:'📹',title:'Видео-тур',desc:'Сними короткое видео-тур по своей комнате, улице, любимому месту.',detail:'Рассказывай на камеру: «а вот тут я сижу, когда мы созваниваемся, а тут...»'},
+  {cat:'media',emoji:'🎧',title:'ASMR-голосовое',desc:'Запиши тихое, уютное голосовое перед сном — шёпотом, спокойно, нежно.',detail:'Можно просто рассказать что-нибудь тихим голосом или пожелать спокойной ночи подробно.'},
+  {cat:'media',emoji:'📼',title:'Видео-коллаж',desc:'Собери видео из ваших фото, скриншотов, моментов — под музыку.',detail:'CapCut, InShot или любой редактор. 1-2 минуты под вашу песню — будет бомба.'},
+
+  // GAMES
+  {cat:'games',emoji:'🎯',title:'Викторина обо мне',desc:'Сделай тест «Насколько хорошо ты меня знаешь» из 15-20 вопросов.',detail:'Google Forms или попроси Claude сделать красивую HTML-викторину. Вопросы от простых до каверзных.'},
+  {cat:'games',emoji:'🎲',title:'Правда или действие',desc:'Подготовь набор вопросов и заданий для «Правды или действия» — дистанционная версия.',detail:'Можно играть в переписке или по видеосвязи. Действия: спой песню, покажи фото из галереи, сделай комплимент.'},
+  {cat:'games',emoji:'🗺️',title:'Квест с загадками',desc:'Придумай мини-квест — серию загадок, где каждый ответ ведёт к следующей.',detail:'В конце — тёплое послание. Можно попросить Claude помочь сделать красивую HTML-страничку.'},
+  {cat:'games',emoji:'🏆',title:'Церемония награждения',desc:'Устрой «Оскар» — вручи ему награды в номинациях: «Лучшая улыбка», «Самый смешной»...',detail:'Можно сделать красивые сертификаты-картинки и вручать торжественно по одной.'},
+  {cat:'games',emoji:'🃏',title:'21 вопрос',desc:'Подготовь 21 необычный, глубокий или смешной вопрос — и задавай по одному.',detail:'Не банальные, а интересные: «Если бы мы были в фильме, какой это был бы жанр?»'},
+  {cat:'games',emoji:'🧠',title:'Угадай песню',desc:'Отправляй строчки из песен (текстом) — пусть угадывает какая песня и исполнитель.',detail:'Можно усложнить: отправлять эмодзи-ребусы вместо слов песен.'},
+
+  // CARE
+  {cat:'care',emoji:'⏰',title:'Будильник-сюрприз',desc:'Договорись встать раньше и отправь ему тёплое сообщение ещё до будильника.',detail:'Пусть первое, что он увидит — твои слова. Даже простое «Доброе утро, думаю о тебе» работает.'},
+  {cat:'care',emoji:'🍕',title:'Доставка сюрприз',desc:'Закажи ему доставку еды или кофе — неожиданно, без предупреждения.',detail:'Узнай заранее адрес и что любит. Glovo, Bolt Food, Wolt — что доступно в его городе.'},
+  {cat:'care',emoji:'📅',title:'Капсула времени',desc:'Напишите друг другу послания и договоритесь открыть их через 6 месяцев.',detail:'FutureMe.org отправит письмо в будущее автоматически. Или просто сохраните в отдельном чате.'},
+  {cat:'care',emoji:'🌙',title:'Спокойной ночи ×30',desc:'Месяц подряд каждый вечер — уникальное пожелание на ночь. Ни одно не повторяется.',detail:'Можно заготовить заранее. Факты, комплименты, стихи, шутки, пожелания — всё что угодно.'},
+  {cat:'care',emoji:'📌',title:'Список мечт на двоих',desc:'Составь список из 50 вещей, которые хотите сделать вместе — и красиво оформи.',detail:'От простых (посмотреть закат) до амбициозных (побывать в Японии). Обсудите и дополните вместе.'},
+  {cat:'care',emoji:'💆',title:'Вечер заботы',desc:'Устрой ему «вечер заботы» — напомни попить воды, отдохнуть, поставь расслабляющую музыку.',detail:'Отправь плейлист для релакса, напомни сделать перерыв, расскажи что-нибудь спокойное.'},
+  {cat:'care',emoji:'🗓️',title:'Обратный отсчёт',desc:'Сделай красивый обратный отсчёт до вашей следующей встречи — обновляй каждый день.',detail:'Каждый день — новая картинка или сообщение: «Осталось 23 дня. Факт дня: я скучаю.»'},
+  {cat:'care',emoji:'🔐',title:'Секретный шифр',desc:'Придумай ваш секретный шифр для переписки — и отправь первое закодированное послание.',detail:'Простой шифр: сдвиг букв, эмодзи-код, или первые буквы слов складываются в фразу.'},
+];
+
+// Render filters
+const filtersEl = document.getElementById('filters');
+Object.entries(categories).forEach(([key, val]) => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (key === 'all' ? ' active' : '');
+  btn.textContent = val.emoji + ' ' + val.label;
+  btn.onclick = () => filterCards(key, btn);
+  filtersEl.appendChild(btn);
+});
+
+// Render cards
+function renderCards(filter = 'all') {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const filtered = filter === 'all' ? surprises : surprises.filter(s => s.cat === filter);
+  
+  document.getElementById('counter').innerHTML = `Показано: <span>${filtered.length}</span> из <span>${surprises.length}</span> сюрпризов`;
+
+  filtered.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.cat = s.cat;
+    card.style.animationDelay = `${i * 0.04}s`;
+    card.id = 'card-' + surprises.indexOf(s);
+    card.innerHTML = `
+      <span class="card-emoji">${s.emoji}</span>
+      <div class="card-title">${s.title}</div>
+      <div class="card-desc">${s.desc}</div>
+      <span class="card-tag">${categories[s.cat].emoji} ${categories[s.cat].label}</span>
+      <div class="card-detail">${s.detail}</div>
+    `;
+    card.onclick = () => card.classList.toggle('expanded');
+    grid.appendChild(card);
+  });
+}
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(cat);
+}
+
+function randomPick() {
+  const idx = Math.floor(Math.random() * surprises.length);
+  const s = surprises[idx];
+  
+  // Reset filter to all
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  renderCards('all');
+  
+  const result = document.getElementById('randomResult');
+  result.style.opacity = '0';
+  
+  setTimeout(() => {
+    result.innerHTML = `🎯 Судьба выбрала: <strong>«${s.title}»</strong> — листай вниз!`;
+    result.style.opacity = '1';
+    
+    setTimeout(() => {
+      const card = document.getElementById('card-' + idx);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('highlighted', 'expanded');
+        setTimeout(() => card.classList.remove('highlighted'), 2000);
+      }
+    }, 300);
+  }, 200);
+}
+
+renderCards();
+</script>
+</body>
+</html>
